@@ -27,6 +27,10 @@ const options = {
 
     servers: [
       {
+        url: "https://finance-tracker-vbyn.onrender.com",
+        description: "Production Server",
+      },
+      {
         url: "http://localhost:5000",
         description: "Development Server",
       },
