@@ -48,11 +48,9 @@ app.use("/upload", uploadRoutes);
 app.use("/admin", adminRoutes);
 
 // Home Route
+// Home Route - Redirect to Swagger
 app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Personal Finance Tracker API is running",
-  });
+  res.redirect("/docs");
 });
 
 // 404 Middleware
