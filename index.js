@@ -62,6 +62,8 @@ app.use(notFound);
 app.use(errorHandler);
 
 // Server
+const PORT = process.env.PORT || 5000;
+
 mongoose.connect(process.env.NODE_ENV == "development" ? process.env.MONGO_URI_DEV : process.env.MONGO_URI_PRO)
   .then(() => {
     console.log('MongoDB connected');
