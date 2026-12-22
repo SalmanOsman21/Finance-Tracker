@@ -62,22 +62,12 @@ app.use(notFound);
 app.use(errorHandler);
 
 // Server
-const PORT = process.env.PORT || 5000;
-
-const startServer = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
-    console.log("MongoDB Connected Successfully");
-
-    await seedCategories();
+mongoose.connect(process.env.NODE_ENV == "development" ? process.env.MONGO_URI_DEV : process.env.MONGO_URI_PRO)
+  .then(() => {
+    console.log('MongoDB connected');
 
     app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+      console.log(`Server at http://localhost:${PORT}`);
     });
-  } catch (error) {
-    console.log("Application Startup Failed:", error.message);
-    process.exit(1);
-  }
-};
-
-startServer();
+  })
+  .catch(err => console.error('DB connection error:', err));
